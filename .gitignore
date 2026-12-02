@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.db
+*.sqlite*
+*.log
+appsettings.Development.json
+secrets.json
+.DS_Store
+Thumbs.db

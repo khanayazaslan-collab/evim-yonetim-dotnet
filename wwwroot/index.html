@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evim | Yönetim Paneli</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand auth-brand"><span class="brand-icon">⌂</span><span>EVİM</span></div>
+      <div class="eyebrow">EV YÖNETİM SİSTEMİ</div>
+      <h1 id="authTitle">Tekrar hoş geldin.</h1>
+      <p class="text-secondary small" id="authSubtitle">Evini yönetmek için hesabına giriş yap.</p>
+      <div id="authNotice" class="alert d-none" role="alert"></div>
+      <form id="loginForm" class="auth-form">
+        <input class="form-control" name="email" type="email" placeholder="E-posta adresi" required autocomplete="username">
+        <input class="form-control" name="password" type="password" placeholder="Şifre" required autocomplete="current-password">
+        <button class="btn btn-warning w-100">Giriş yap</button>
+      </form>
+      <form id="registerForm" class="auth-form d-none">
+        <input class="form-control" name="name" placeholder="Ad soyad" required maxlength="100" autocomplete="name">
+        <input class="form-control" name="email" type="email" placeholder="E-posta adresi" required autocomplete="email">
+        <input class="form-control" name="password" type="password" placeholder="Şifre (en az 8 karakter)" minlength="8" required autocomplete="new-password">
+        <button class="btn btn-warning w-100">Hesap oluştur</button>
+      </form>
+      <div class="auth-switch"><span id="authSwitchText">Hesabın yok mu?</span> <button id="authSwitch" type="button">Kayıt ol</button></div>
+      <p class="auth-hint">İlk oluşturulan hesap yönetici olur. Sonraki hesaplar üye rolüyle açılır.</p>
+    </div>
+  </section>
+
+  <div id="appShell" class="d-none">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">⌂</span><span>EVİM</span></div>
+      <p class="side-label">ANA MENÜ</p>
+      <button class="nav-link active" data-view="dashboard">▦ <span>Genel Bakış</span></button>
+      <button class="nav-link" data-view="tasks">✓ <span>Görevler</span></button>
+      <button class="nav-link" data-view="expenses">₺ <span>Giderler</span></button>
+      <button class="nav-link" data-view="inventory">▤ <span>Stok Yönetimi</span></button>
+      <button class="nav-link" data-view="calendar">▦ <span>Takvim</span></button>
+      <button class="nav-link" data-view="meals">♨ <span>Yemek Planı</span></button>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Yerel sistem</div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div><div class="eyebrow">EV YÖNETİM SİSTEMİ</div><h1 id="pageTitle">Genel Bakış</h1></div><div class="topbar-right"><div class="date-chip" id="todayLabel"></div><div class="user-chip"><span id="currentUser">Kullanıcı</span><button id="logoutBtn" class="btn btn-sm btn-outline-dark">Çıkış</button></div></div></header>
+      <div id="notice" class="alert d-none" role="alert"></div>
+      <section id="dashboardView" class="view">
+        <div class="welcome-card"><div><div class="eyebrow text-white-50">EVİM YÖNETİM PANELİ</div><h2>Her şey kontrol altında.</h2><p>Ev işlerini, harcamaları ve stokları tek yerden takip et.</p></div><div class="welcome-symbol">⌂</div></div>
+        <div class="row g-3 stats-row">
+          <div class="col-md-4"><div class="stat-card"><div class="stat-label">Bekleyen görev</div><div class="stat-value" id="pendingCount">—</div><div class="stat-foot">Tamamlanmayı bekliyor</div></div></div>
+          <div class="col-md-4"><div class="stat-card"><div class="stat-label">Bu ayki gider</div><div class="stat-value" id="monthlyExpenses">—</div><div class="stat-foot">Aylık toplam harcama</div></div></div>
+          <div class="col-md-4"><div class="stat-card"><div class="stat-label">Azalan stok</div><div class="stat-value" id="lowStockCount">—</div><div class="stat-foot">Minimum seviyenin altında</div></div></div>
+        </div>
+        <div class="content-card mt-4"><div class="section-heading"><div><h3>Son görevler</h3><p>Evde yapılması gereken işler</p></div><button class="btn btn-dark btn-sm" data-go="tasks">Tüm görevler</button></div><div id="dashboardTasks" class="table-responsive"></div></div>
+      </section>
+      <section id="tasksView" class="view d-none"><div class="content-card"><div class="section-heading"><div><h3>Görev listesi</h3><p>Ev işlerini planla ve tamamlandı olarak işaretle.</p></div></div>
+        <form id="taskForm" class="row g-2 form-strip"><div class="col-md-4"><input class="form-control" name="title" placeholder="Görev adı" required maxlength="160"></div><div class="col-md-3"><input class="form-control" name="dueDate" type="date"></div><div class="col-md-3"><select class="form-select" name="priority"><option>Normal</option><option>Düşük</option><option>Yüksek</option></select></div><div class="col-md-2 d-grid"><button class="btn btn-warning">Görev ekle</button></div></form><div id="tasksTable" class="table-responsive"></div></div></section>
+      <section id="expensesView" class="view d-none"><div class="content-card"><div class="section-heading"><div><h3>Gider takibi</h3><p>Ortak ev harcamalarını kaydet.</p></div></div>
+        <form id="expenseForm" class="row g-2 form-strip"><div class="col-md-4"><input class="form-control" name="title" placeholder="Harcama açıklaması" required maxlength="160"></div><div class="col-md-2"><select class="form-select" name="category"><option>Market</option><option>Fatura</option><option>Kira</option><option>Ulaşım</option><option>Diğer</option></select></div><div class="col-md-2"><input class="form-control" name="amount" type="number" min="0.01" step="0.01" placeholder="Tutar ₺" required></div><div class="col-md-2"><input class="form-control" name="expenseDate" type="date" required></div><div class="col-md-2 d-grid"><button class="btn btn-warning">Gider ekle</button></div></form><div id="expensesTable" class="table-responsive"></div></div></section>
+      <section id="inventoryView" class="view d-none"><div class="content-card"><div class="section-heading"><div><h3>Stok yönetimi</h3><p>Evde bulunan ürünleri ve minimum miktarları takip et.</p></div></div>
+        <form id="inventoryForm" class="row g-2 form-strip"><div class="col-md-4"><input class="form-control" name="name" placeholder="Ürün adı" required maxlength="120"></div><div class="col-md-2"><input class="form-control" name="quantity" type="number" min="0" step="0.01" placeholder="Miktar" required></div><div class="col-md-2"><input class="form-control" name="unit" placeholder="Birim (adet, kg)" value="adet" required></div><div class="col-md-2"><input class="form-control" name="minimumQuantity" type="number" min="0" step="0.01" placeholder="Min. miktar" required></div><div class="col-md-2 d-grid"><button class="btn btn-warning">Ürün ekle</button></div></form><div id="inventoryTable" class="table-responsive"></div></div></section>
+      <section id="calendarView" class="view d-none"><div class="content-card"><div class="section-heading"><div><h3>Ortak takvim</h3><p>Evle ilgili tarihleri, toplantıları ve hatırlatmaları kaydet.</p></div></div>
+        <form id="calendarForm" class="row g-2 form-strip"><div class="col-md-4"><input class="form-control" name="title" placeholder="Etkinlik / hatırlatma" required maxlength="160"></div><div class="col-md-2"><input class="form-control" name="eventDate" type="date" required></div><div class="col-md-2"><input class="form-control" name="eventTime" type="time"></div><div class="col-md-3"><input class="form-control" name="description" placeholder="Açıklama (isteğe bağlı)"></div><div class="col-md-1 d-grid"><button class="btn btn-warning">Ekle</button></div></form><div id="calendarList" class="table-responsive"></div></div></section>
+      <section id="mealsView" class="view d-none"><div class="content-card"><div class="section-heading"><div><h3>Haftalık yemek planı</h3><p>Hangi gün hangi öğünde ne yapılacağını planla.</p></div></div>
+        <form id="mealForm" class="row g-2 form-strip"><div class="col-md-3"><input class="form-control" name="planDate" type="date" required></div><div class="col-md-2"><select class="form-select" name="mealType"><option>Kahvaltı</option><option>Öğle</option><option selected>Akşam</option><option>Atıştırmalık</option></select></div><div class="col-md-4"><input class="form-control" name="dish" placeholder="Yemek" required maxlength="180"></div><div class="col-md-2"><input class="form-control" name="notes" placeholder="Not (isteğe bağlı)"></div><div class="col-md-1 d-grid"><button class="btn btn-warning">Ekle</button></div></form><div id="mealList" class="table-responsive"></div></div></section>
+      <footer>EVİM YÖNETİM SİSTEMİ <span>•</span> C# ASP.NET Core + JavaScript + SQL Server</footer>
+    </main>
+  </div>
+  <script src="/js/app.js"></script>
+</body></html>
